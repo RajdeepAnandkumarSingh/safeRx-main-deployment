@@ -41,11 +41,11 @@ llm_client = AsyncOpenAI(
 )
 
 
-@app.get("/")
+@app.get("/api")
 def read_root():
     return {"status": "SafeRx GraphRAG Backend is running."}
 
-@app.get("/schema")
+@app.get("/api/schema")
 async def get_schema():
     """Temporary endpoint to discover the PrimeKG schema in Neo4j"""
     if not driver:
@@ -72,7 +72,7 @@ async def get_schema():
         return {"error": str(e)}
 
 
-@app.get("/test-graphrag")
+@app.get("/api/test-graphrag")
 async def test_graphrag(drugs: str = "Lisinopril,Ibuprofen"):
     """
     Advanced GraphRAG endpoint using the logic from GraphRag_90_.ipynb.

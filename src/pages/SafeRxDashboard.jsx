@@ -28,7 +28,7 @@ const SafeRxDashboard = () => {
     setIsAnalyzing(true);
     try {
       const drugNames = updatedDrugs.map(d => d.value).join(',');
-      const response = await fetch(`http://localhost:8000/test-graphrag?drugs=${encodeURIComponent(drugNames)}`);
+      const response = await fetch(`/api/test-graphrag?drugs=${encodeURIComponent(drugNames)}`);
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
       const data = await response.json();
 
