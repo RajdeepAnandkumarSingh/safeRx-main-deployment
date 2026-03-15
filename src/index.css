@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background-color: #f0fdf4; 
+  color: #022c22; 
+  overscroll-behavior-y: none;
+}
+
+@keyframes vertical-loop {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes vertical-loop-reverse {
+  0% { transform: translateY(-50%); }
+  100% { transform: translateY(0); }
+}
+
+.animate-vertical-loop {
+  animation: vertical-loop var(--duration) linear infinite;
+}
+
+.animate-vertical-loop-reverse {
+  animation: vertical-loop-reverse var(--duration) linear infinite;
+}
